@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Collection</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+            padding: 40px 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .section-description {
+            font-size: 17px;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        /* GRID */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        /* PRODUCT CARD */
+        .product-card {
+            background: #fff;
+            padding: 18px;
+            border-radius: 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s ease;
+            border: 1px solid #e5e5e5;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 320px; 
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .product-name {
+            margin-top: 14px;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .product-price {
+            margin-top: 5px;
+            color: #888;
+            font-size: 15px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 480px;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-content img {
+            width: 70%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 18px;
+        }
+
+        #modalName {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        #modalPrice {
+            font-size: 17px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        #modalDescription {
+            font-size: 15px;
+            color: #555;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        .close {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            font-size: 26px;
+            cursor: pointer;
+            color: #000;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+
+<body>
+
+<section id="men">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Men's Collection</h2>
+            <p class="section-description">Sophisticated style for the modern gentleman</p>
+        </div>
+
+        <div class="products-grid">
+
+            <div class="product-card" onclick="openModal('IMG_1764.jpg','MonoThread – Fitted Black Tee','₱1200','Minimalist black, maximum impact—your everyday essential for sleek street confidence.')">
+            <div class="product-image"><img src="IMG_1764.jpg"></div>
+                 <p class="product-name">MonoThread – Fitted Black Tee</p>
+                 <p class="product-price">₱1200</p>
+            </div>
+
+            <div class="product-card" onclick="openModal('SHIRT02.jpg','UNIQLO UT – Pixar Cars Tee','₱1250','A playful everyday tee crafted from soft, breathable cotton—perfect for casual outings and school days.')">
+                <div class="product-image"><img src="SHIRT2.jpg"></div>
+                <p class="product-name">UNIQLO UT – Pixar Cars Tee</p>
+                <p class="product-price">₱1250</p>
+            </div>
+
+            <div class="product-card" onclick="openModal('SHIRT03.jpg','WinnerSquad Jersey','₱1295','Red power, cream accents—street confidence made simple.')">
+                <div class="product-image"><img src="SHIRT3.jpg"></div>
+                <p class="product-name">WinnerSquad Jersey</p>
+                <p class="product-price">₱1295</p>
+            </div>
+
+            <div class="product-card" onclick="openModal('SHIRT4.jpg','GateSide Supply','₱895','White heat, raw edge—your go-to tank for tropical grind and street clarity.')">
+                <div class="product-image"><img src="SHIRT04.jpg"></div>
+                <p class="product-name">GateSide Supply</p>
+                <p class="product-price">₱895</p>
+            </div>
+
+            <div class="product-card" onclick="openModal('SHIRT05.jpg','Fear of God ESSENTIALS','₱4,995','Black tone, relaxed fit—your everyday essential from Fear of God’s iconic streetwear line.')">
+                <div class="product-image"><img src="SHIRT5.jpg"></div>
+                <p class="product-name">Fear of God ESSENTIALS</p>
+                <p class="product-price">₱4,995</p>
+            </div>
+
+            <div class="product-card" onclick="openModal('SHIRT06.jpg','Schneider Electric Workwear','₱2,450','Utility black, branded edge—your zip-up layer for cool mornings and confident street moves.')">
+                <div class="product-image"><img src="SHIRT6.jpg"></div>
+                <p class="product-name">Schneider Electric Workwear</p>
+                <p class="product-price">₱2,450</p>
+            </div>
+
+            <div class="product-card" onclick="openModal('SHOES01.jpg','Nike Dunk Low Retro','₱5,995','Classic black-and-white, timeless flex—your everyday Dunk for street moves and clean impact.')">
+                <div class="product-image"><img src="SHOES1.jpg"></div>
+                <p class="product-name">Nike Dunk Low Retro</p>
+                <p class="product-price">₱5,995</p>
+            </div>
+
+            <div class="product-card" onclick="openModal('PANTS01.jpg',' Levi’s Baggy Dad Jeans','₱3,290','Loose fit, faded blue—your everyday denim for laid-back moves and vintage street cool.')">
+                <div class="product-image"><img src="PANTS1.jpg"></div>
+                <p class="product-name"> Levi’s Baggy Dad Jeans</p>
+                <p class="product-price">₱3,290</p>
+            </div>
+
+            <div class="product-card" onclick="openModal('PANTS02.jpg',' H&M Wide-Leg Sweatpants','₱1490','Soft gray, relaxed fit—your everyday comfort layer with clean lines and street-ready ease.')">
+                <div class="product-image"><img src="PANTS2.jpg"></div>
+                <p class="product-name"> H&M Wide-Leg Sweatpants</p>
+                <p class="product-price">₱1490</p>
+            </div>
+
+            <div class="product-card" onclick="openModal('PANTS03.jpg','Dickies Carpenter Jeans','₱2,950','Washed gray, rugged stitch—your everyday denim built for movement, comfort, and street utility.')">
+                <div class="product-image"><img src="PANTS3.jpg"></div>
+                <p class="product-name">Dickies Carpenter Jeans</p>
+                <p class="product-price">₱2,950</p>
+            </div>
+
+            <div class="product-card" onclick="openModal('PANTS04.jpg','Stüssy Loose Fit Denim','₱6,200','Washed black, raw hem—Stüssy’s signature denim for laid-back edge and West Coast street cool.')">
+                <div class="product-image"><img src="PANTS4.jpg"></div>
+                <p class="product-name">Stüssy Loose Fit Denim</p>
+                <p class="product-price">₱1700</p>
+            </div>
+
+            <div class="product-card" onclick="openModal('PANTS05.jpg','Stüssy Long-Sleeve Graphic Tee',' ₱2,850','Bold print, clean white—Stüssy’s signature streetwear layer for expressive moves and global attitude.')">
+                <div class="product-image"><img src="PANTS5.jpg"></div>
+                <p class="product-name">Stüssy Long-Sleeve Graphic Tee</p>
+                <p class="product-price"> ₱2,850</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="modal" id="productModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+
+        <img id="modalImage">
+        <h2 id="modalName"></h2>
+        <p id="modalPrice"></p>
+        <p id="modalDescription"></p>
+    </div>
+</div>
+
+<script>
+function openModal(image, name, price, description) {
+    document.getElementById("modalImage").src = image;
+    document.getElementById("modalName").innerText = name;
+    document.getElementById("modalPrice").innerText = price;
+    document.getElementById("modalDescription").innerText = description;
+    document.getElementById("productModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("productModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
